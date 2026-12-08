@@ -25,6 +25,6 @@ Or: `TRILIUM_URL=... TRILIUM_TOKEN=... ./install.sh` (ETAPI token; needs `curl`,
 | `#copyUrlShortcut` | `ctrl+alt+u` | empty disables |
 | `#copyUrlWithPath` | `false` | include full tree path |
 
-Note: the context-menu entry hooks into Trilium's DOM (no public API); tested against 0.108 only.
+Note: the context-menu entry hooks into Trilium's DOM (no public API); tested successfully on Trilium 0.108.0.
 
 MIT
