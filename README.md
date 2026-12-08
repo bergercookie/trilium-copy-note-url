@@ -8,7 +8,11 @@ Trilium script that copies a note's full URL on your self-hosted server to the c
 ## Install
 
 1. Create a **Code → JS frontend** note, paste [`src/copy-note-url.js`](src/copy-note-url.js).
-2. Add labels `#run=frontendStartup` and `#baseUrl=https://trilium.example.com`.
+2. Add the labels:
+   ```
+   #run=frontendStartup
+   #baseUrl=https://trilium.example.com
+   ```
 3. Reload Trilium.
 
 Or: `TRILIUM_URL=... TRILIUM_TOKEN=... ./install.sh` (ETAPI token; needs `curl`, `jq`).

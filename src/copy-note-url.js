@@ -157,8 +157,7 @@
       menu.classList.remove("show");
       copyUrl(pathIds);
     });
-    // Put it near the top so it is easy to find.
-    menu.insertBefore(item, menu.firstChild);
+    menu.appendChild(item);
   }
 
   const observer = new MutationObserver(() => {
