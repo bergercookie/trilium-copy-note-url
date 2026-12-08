@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install / update the "Copy Note URL" script on a Trilium server via ETAPI.
 #
-#   wget -qO- https://raw.githubusercontent.com/bergercookie/trilium-copy-note-url/main/install.sh \
+#   curl -fsSL https://raw.githubusercontent.com/bergercookie/trilium-copy-note-url/main/install.sh \
 #     | TRILIUM_URL=https://trilium.example.com TRILIUM_TOKEN=... sh
 #
 # Create an ETAPI token in Trilium: Options -> ETAPI -> Create new token.
