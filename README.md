@@ -15,7 +15,12 @@ Trilium script that copies a note's full URL on your self-hosted server to the c
    ```
 3. Reload Trilium.
 
-Or: `TRILIUM_URL=... TRILIUM_TOKEN=... ./install.sh` (ETAPI token; needs `curl`, `jq`).
+Or install from the command line (needs `curl`, `jq` and an ETAPI token from *Options → ETAPI*):
+
+```sh
+wget -qO- https://raw.githubusercontent.com/bergercookie/trilium-copy-note-url/main/install.sh \
+  | TRILIUM_URL=https://trilium.example.com TRILIUM_TOKEN=... sh
+```
 
 ## Labels
 

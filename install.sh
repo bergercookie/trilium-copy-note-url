@@ -1,21 +1,30 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # Install / update the "Copy Note URL" script on a Trilium server via ETAPI.
 #
-#   TRILIUM_URL=https://trilium.example.com TRILIUM_TOKEN=... ./install.sh
+#   wget -qO- https://raw.githubusercontent.com/bergercookie/trilium-copy-note-url/main/install.sh \
+#     | TRILIUM_URL=https://trilium.example.com TRILIUM_TOKEN=... sh
 #
 # Create an ETAPI token in Trilium: Options -> ETAPI -> Create new token.
 # Optional: PARENT_NOTE_ID (default: root), SHORTCUT (default: ctrl+alt+u).
-set -euo pipefail
+# Requires: curl, jq.
+set -eu
 
 : "${TRILIUM_URL:?set TRILIUM_URL, e.g. https://trilium.example.com}"
 : "${TRILIUM_TOKEN:?set TRILIUM_TOKEN (Options -> ETAPI)}"
 PARENT_NOTE_ID="${PARENT_NOTE_ID:-root}"
 SHORTCUT="${SHORTCUT:-ctrl+alt+u}"
 BASE="${TRILIUM_URL%/}"
-SRC="$(dirname "$0")/src/copy-note-url.js"
-AUTH=(-H "Authorization: ${TRILIUM_TOKEN}")
+RAW_URL="https://raw.githubusercontent.com/bergercookie/trilium-copy-note-url/main/src/copy-note-url.js"
 
-api() { curl -fsS "${AUTH[@]}" "$@"; }
+# Use the local copy when run from a checkout, otherwise download it.
+SRC="$(dirname "$0")/src/copy-note-url.js"
+if [ ! -f "$SRC" ]; then
+  SRC="$(mktemp)"
+  trap 'rm -f "$SRC"' EXIT
+  curl -fsSL "$RAW_URL" -o "$SRC"
+fi
+
+api() { curl -fsS -H "Authorization: ${TRILIUM_TOKEN}" "$@"; }
 
 existing=$(api -G "$BASE/etapi/notes" --data-urlencode "search=#copyNoteUrlScript" \
   | jq -r '.results[0].noteId // empty')
